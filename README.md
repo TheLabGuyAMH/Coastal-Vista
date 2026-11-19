@@ -45,6 +45,8 @@ Navigation links between the homepage sections and the standalone gallery. Photo
 
 The Gallery link opens `gallery.html`, a separate, filterable library of 14 photographs and six films. Images open at full size and full films load on demand in a native dialog. Muted inline previews load and play when at least 55% of a video card is in view. They pause offscreen or behind the viewer and stop after 10 seconds, or at the end of a shorter clip. A preview toggle lets visitors pause them; reduced-motion visitors start with previews disabled. Browsers that block autoplay retain the poster and the full-film viewer.
 
+`gallery.html` also features a Client Galleries band above the filter bar linking to standalone event deliveries, starting with the Real Estate Industry Pickleball Tournament gallery.
+
 Vite builds both `index.html` and `gallery.html`, so direct gallery visits and refreshes work on GitHub Pages without a routing fallback. Web files live in `public/portfolio/`; the original media is kept separately in OneDrive.
 
 See `docs/portfolio-release.md` for the media selection and release checks. Run `npm run qa` and `npm run qa:webkit` with the production preview running at `http://127.0.0.1:5174`, or set `QA_URL` to another preview/live URL. The form regression check requires a build with `VITE_FORMSPREE_ENDPOINT` configured; it intercepts requests and sends no inquiry. Set `CHROME_PATH` if Chrome is installed elsewhere. Browser QA screenshots and JSON reports are saved to `QA_OUTPUT` (default `/tmp/cv-gallery-qa`).

@@ -62,6 +62,13 @@ try {
  const response = await page.reload({waitUntil:'networkidle'});
  if(response.status()!==200) throw new Error('Gallery direct reload failed');
  await expect(page.locator('.portfolio-card')).toHaveCount(20);
+ await expect(page.locator('.client-gallery-card')).toHaveCount(1);
+ await page.locator('.client-gallery-media img').evaluate(im => im.decode());
+ const clientCta = page.locator('.client-gallery-cta').first();
+ await expect(clientCta).toHaveAttribute('href', 'https://anthonyhinojosa77.github.io/pickleball-tournament-gallery/');
+ await expect(clientCta).toHaveAttribute('target', '_blank');
+ const clientRel = await clientCta.getAttribute('rel');
+ if (!clientRel || !clientRel.split(/\s+/).includes('noopener')) throw new Error(`Missing noopener on client gallery link: ${clientRel}`);
  await page.screenshot({path:path.join(out,'gallery-desktop.png')});
  check('Standalone gallery navigation and direct page reload');
  await page.getByRole('button',{name:'Photos',exact:true}).click();

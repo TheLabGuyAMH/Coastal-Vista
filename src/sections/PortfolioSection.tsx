@@ -32,6 +32,30 @@ const media: Media[] = [
 ];
 const asset = (path: string) => `${import.meta.env.BASE_URL}portfolio/${path}`;
 
+type ClientGallery = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  meta: string;
+  summary: string;
+  url: string;
+  image: string;
+  imageAlt: string;
+};
+
+const clientGalleries: ClientGallery[] = [
+  {
+    id: 'pickleball-tournament',
+    eyebrow: 'Event coverage · Corpus Christi Athletic Club',
+    title: 'Real Estate Industry Pickleball Tournament',
+    meta: 'September 19, 2026 · 42 photographs · 8 drone films',
+    summary: 'Full event photo delivery, color-graded recap film, and aerial clips from tournament day.',
+    url: 'https://anthonyhinojosa77.github.io/pickleball-tournament-gallery/',
+    image: 'pickleball-tournament-cover',
+    imageAlt: 'Aerial group photograph of players and sponsors at the Real Estate Industry Pickleball Tournament at Corpus Christi Athletic Club',
+  },
+];
+
 export default function PortfolioSection() {
   const [filter, setFilter] = useState<'all' | 'photo' | 'video'>('all');
   const [active, setActive] = useState<Media | null>(null);
@@ -74,6 +98,45 @@ export default function PortfolioSection() {
           <div><p className="portfolio-eyebrow">Coastal Vista / Selected work</p><h1 id="portfolio-title">Photo & film<br />gallery.</h1></div>
           <p>From the Texas coast to the details of a backyard retreat. Explore photographs and films captured from above.</p>
         </header>
+        <section className="client-galleries" aria-labelledby="client-galleries-heading">
+          <div className="client-galleries-header">
+            <h2 id="client-galleries-heading" className="client-galleries-heading">Client galleries</h2>
+            <p className="client-galleries-note">Full standalone photo &amp; film deliveries</p>
+          </div>
+          <div className={`client-galleries-list${clientGalleries.length > 1 ? ' client-galleries-list--multi' : ''}`}>
+            {clientGalleries.map(gallery => (
+              <article key={gallery.id} className="client-gallery-card">
+                <div className="client-gallery-media">
+                  <img
+                    src={asset(`clients/${gallery.image}-960.webp`)}
+                    srcSet={`${asset(`clients/${gallery.image}-960.webp`)} 960w, ${asset(`clients/${gallery.image}-2048.webp`)} 2048w`}
+                    sizes="(max-width: 800px) 100vw, 46vw"
+                    alt={gallery.imageAlt}
+                    width={960}
+                    height={540}
+                    decoding="async"
+                  />
+                </div>
+                <div className="client-gallery-body">
+                  <p className="client-gallery-eyebrow">{gallery.eyebrow}</p>
+                  <h3 className="client-gallery-title">{gallery.title}</h3>
+                  <p className="client-gallery-meta">{gallery.meta}</p>
+                  <p className="client-gallery-summary">{gallery.summary}</p>
+                  <a
+                    className="client-gallery-cta"
+                    href={gallery.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open event gallery
+                    <span className="sr-only"> — {gallery.title} (opens in a new tab)</span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
         <div className="portfolio-toolbar">
           <div className="portfolio-filters" role="group" aria-label="Filter portfolio">
             {(['all', 'photo', 'video'] as const).map(type => <button key={type} type="button" aria-pressed={filter === type} onClick={() => setFilter(type)}>{type === 'all' ? 'All work' : type === 'photo' ? 'Photos' : 'Videos'}</button>)}
