@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0B0F17" />
+    <title>Page Not Found | Coastal Vista</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <style>
+      :root {
+        --cv-ink: #0b0f17;
+        --cv-paper: #f4f6f8;
+        --cv-border: #ffffff30;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--cv-ink);
+        color: var(--cv-paper);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid #3f8efc;
+        outline-offset: 4px;
+      }
+      .site-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        min-height: 68px;
+        padding: 12px 4vw;
+        border-bottom: 1px solid var(--cv-border);
+      }
+      .site-logo {
+        font-family: 'Sora', Arial, sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: -0.02em;
+        padding: 8px 0;
+      }
+      .site-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 3vw, 40px);
+        font-size: 12px;
+      }
+      .site-links a {
+        padding: 10px 0;
+      }
+      .site-links a:hover {
+        color: #b9d4ed;
+      }
+      .site-links .nav-contact {
+        border: 1px solid var(--cv-border);
+        padding: 10px 16px;
+      }
+      main {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: clamp(64px, 14vh, 140px) 5vw 80px;
+      }
+      .eyebrow {
+        margin: 0 0 20px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #abc4d5;
+      }
+      h1 {
+        margin: 0;
+        font-family: 'Sora', Arial, sans-serif;
+        font-size: clamp(40px, 6.5vw, 84px);
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+        max-width: 14ch;
+      }
+      .copy {
+        margin: 24px 0 0;
+        max-width: 46ch;
+        color: #b8c2cf;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 36px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        padding: 11px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid var(--cv-border);
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .btn-primary {
+        background: var(--cv-paper);
+        color: var(--cv-ink);
+        border-color: var(--cv-paper);
+      }
+      .btn-primary:hover {
+        background: #dce7ee;
+        border-color: #dce7ee;
+      }
+      .btn-secondary:hover {
+        border-color: #abc4d5;
+        color: #abc4d5;
+      }
+      @media (max-width: 640px) {
+        .site-nav {
+          min-height: 64px;
+          gap: 12px;
+        }
+        .site-logo {
+          font-size: 12px;
+        }
+        .site-links {
+          gap: 12px;
+        }
+        .site-links .nav-contact {
+          padding: 9px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <a class="site-logo" href="/">COASTAL VISTA</a>
+      <nav class="site-links" aria-label="Main navigation">
+        <a href="/gallery.html">Gallery</a>
+        <a class="nav-contact" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <p class="eyebrow">404 / Page not found</p>
+      <h1>That page isn’t here.</h1>
+      <p class="copy">
+        The link you followed may have moved or no longer exists. Head back to the Coastal Vista homepage or browse the photo and film gallery.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">Back to homepage</a>
+        <a class="btn btn-secondary" href="/gallery.html">Photo &amp; film gallery</a>
+        <a class="btn btn-secondary" href="/#contact">Plan your shoot <span aria-hidden="true">↗</span></a>
+      </div>
+    </main>
+  </body>
+</html>

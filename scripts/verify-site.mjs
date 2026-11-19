@@ -4,7 +4,8 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const base = process.env.QA_URL || 'http://127.0.0.1:5174';
-const gallery = new URL('gallery.html', base.endsWith('/') ? base : `${base}/`).href;
+const baseOrigin = base.endsWith('/') ? base : `${base}/`;
+const gallery = new URL('gallery.html', baseOrigin).href;
 const out = process.env.QA_OUTPUT || '/tmp/cv-gallery-qa';
 fs.mkdirSync(out, { recursive: true });
 const chrome = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -30,6 +31,9 @@ try {
  await page.goto(base, { waitUntil: 'networkidle' });
  await expect(page.locator('h1')).toHaveText('COASTALVISTA');
  await expect(page.locator('.portfolio-section, .contact-emblem')).toHaveCount(0);
+ await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://coastal-vista.com/');
+ const homeJsonLd = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+ if (homeJsonLd['@type'] !== 'ProfessionalService') throw new Error(`Unexpected home JSON-LD type: ${homeJsonLd['@type']}`);
  await page.waitForTimeout(1300);
  await page.locator('.hero-emblem img').evaluate(im => im.decode());
  const samples = await page.evaluate(() => window.__emblemOpacity);
@@ -59,6 +63,9 @@ try {
  await expect(page).toHaveURL(gallery);
  await expect(page.locator('h1')).toHaveText('Photo & filmgallery.');
  await expect(page.locator('.photo-panel, .contact-section')).toHaveCount(0);
+ await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://coastal-vista.com/gallery.html');
+ const galleryJsonLd = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+ if (galleryJsonLd['@type'] !== 'CollectionPage') throw new Error(`Unexpected gallery JSON-LD type: ${galleryJsonLd['@type']}`);
  const response = await page.reload({waitUntil:'networkidle'});
  if(response.status()!==200) throw new Error('Gallery direct reload failed');
  await expect(page.locator('.portfolio-card')).toHaveCount(20);
@@ -126,6 +133,10 @@ try {
  await page.waitForTimeout(800);
  const contactY=await page.locator('#contact').evaluate(el=>el.getBoundingClientRect().top);
  if(Math.abs(contactY-76)>100) throw new Error(`Cross-page contact link position ${contactY}`);
+ await page.locator('.family-intro-image').scrollIntoViewIfNeeded();
+ await page.locator('.family-intro-image').evaluate(im => im.decode());
+ const familyImg = await page.locator('.family-intro-image').evaluate(im => ({ src: im.currentSrc, width: im.naturalWidth }));
+ if (!familyImg.src.endsWith('.webp') || familyImg.width <= 0) throw new Error(`Family portrait WebP check failed: ${JSON.stringify(familyImg)}`);
  check('Gallery contact link returns to the correct homepage section');
  // Intercept both outcomes so regression checks never send customer inquiries.
  await page.locator('#contact-name').fill('Coastal Vista quality check');
@@ -172,6 +183,20 @@ try {
   }
   check(`${width}x${height}: both pages, accessibility, emblem spacing, reduced-motion preview opt-out`);
  }
+ const robotsRes = await page.request.get(new URL('robots.txt', baseOrigin).href);
+ if (robotsRes.status() !== 200 || !(await robotsRes.text()).includes('Sitemap: https://coastal-vista.com/sitemap.xml')) throw new Error('robots.txt check failed');
+ const sitemapRes = await page.request.get(new URL('sitemap.xml', baseOrigin).href);
+ const sitemapBody = await sitemapRes.text();
+ if (sitemapRes.status() !== 200 || !sitemapBody.includes('<loc>https://coastal-vista.com/</loc>') || !sitemapBody.includes('<loc>https://coastal-vista.com/gallery.html</loc>')) throw new Error('sitemap.xml check failed');
+ await page.setViewportSize({ width: 1440, height: 900 });
+ const notFoundRes = await page.goto(new URL('404.html', baseOrigin).href, { waitUntil: 'networkidle' });
+ if (!notFoundRes || notFoundRes.status() !== 200) throw new Error(`404.html status ${notFoundRes?.status()}`);
+ await expect(page.locator('a[href="/"]').first()).toBeVisible();
+ await page.screenshot({ path: path.join(out, '404-desktop.png') });
+ await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+ const notFoundAudit = await page.evaluate(async () => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } }));
+ if (notFoundAudit.violations.length) throw new Error(`Accessibility 404: ${JSON.stringify(notFoundAudit.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })))}`);
+ check('SEO files (robots.txt, sitemap.xml) and accessible 404.html verified');
  if(errors.length) throw new Error(errors.join('\n'));
  check('No JavaScript errors or failed resources');
  report.status='pass';

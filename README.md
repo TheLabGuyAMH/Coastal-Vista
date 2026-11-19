@@ -37,7 +37,9 @@ After a push to `main`, the workflow builds and deploys the site to:
 
 ## Photo-led design
 
-The page uses six approved real photographs with separate desktop and phone crops in `public/images/real/`. Harbor Bridge pass 5 opens the page; the family portrait forms the background of the closing contact introduction. The original image files remain preserved.
+The page uses six approved real photographs with separate desktop and phone crops in `public/images/real/`. Harbor Bridge pass 5 opens the page; the responsive WebP family portrait (`public/images/family-contact-1440.webp` and `public/images/family-contact.webp`) forms the background of the closing contact introduction. The original media files remain preserved in Git history and OneDrive.
+
+`public/robots.txt`, `public/sitemap.xml`, `public/404.html`, canonical tags, and JSON-LD structured data in `index.html` and `gallery.html` support search indexing and error handling.
 
 Navigation links between the homepage sections and the standalone gallery. Photo panels use GSAP pinned transitions, text fades, and subtle image movement. The supplied Coastal Vista emblem appears at the upper left of the opening photograph, with its own arrival and scroll-return fade. Reduced-motion visitors receive a static layout. The equipment section and Formspree integration are retained. Local form delivery requires `VITE_FORMSPREE_ENDPOINT`; without it, the form offers the existing direct-email fallback.
 

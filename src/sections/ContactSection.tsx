@@ -95,7 +95,17 @@ export default function ContactSection() {
       style={{ zIndex: 100 }}
     >
             <div className="family-intro">
-              <img className="family-intro-image" src={`${import.meta.env.BASE_URL}images/hero-family.jpg`} alt="Anthony and his family enjoying a day out with the drone" loading="lazy" decoding="async" />
+              <img
+                className="family-intro-image"
+                src={`${import.meta.env.BASE_URL}images/family-contact-1440.webp`}
+                srcSet={`${import.meta.env.BASE_URL}images/family-contact.webp 800w, ${import.meta.env.BASE_URL}images/family-contact-1440.webp 1440w`}
+                sizes="100vw"
+                width={1440}
+                height={1080}
+                alt="Anthony and his family enjoying a day out with the drone"
+                loading="lazy"
+                decoding="async"
+              />
               <div className="family-intro-shade" />
               <div className="family-intro-copy">
                 <h2>Let’s make something worth sharing.</h2>
