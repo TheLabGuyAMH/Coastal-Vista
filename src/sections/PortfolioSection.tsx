@@ -50,7 +50,7 @@ const clientGalleries: ClientGallery[] = [
     title: 'Real Estate Industry Pickleball Tournament',
     meta: 'September 19, 2026 · 42 photographs · 8 drone films',
     summary: 'Full event photo delivery, color-graded recap film, and aerial clips from tournament day.',
-    url: 'https://anthonyhinojosa77.github.io/pickleball-tournament-gallery/',
+    url: 'https://thelabguyamh.github.io/pickleball-tournament-gallery/',
     image: 'pickleball-tournament-cover',
     imageAlt: 'Aerial group photograph of players and sponsors at the Real Estate Industry Pickleball Tournament at Corpus Christi Athletic Club',
   },

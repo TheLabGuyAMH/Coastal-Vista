@@ -72,7 +72,7 @@ try {
  await expect(page.locator('.client-gallery-card')).toHaveCount(1);
  await page.locator('.client-gallery-media img').evaluate(im => im.decode());
  const clientCta = page.locator('.client-gallery-cta').first();
- await expect(clientCta).toHaveAttribute('href', 'https://anthonyhinojosa77.github.io/pickleball-tournament-gallery/');
+ await expect(clientCta).toHaveAttribute('href', 'https://thelabguyamh.github.io/pickleball-tournament-gallery/');
  await expect(clientCta).toHaveAttribute('target', '_blank');
  const clientRel = await clientCta.getAttribute('rel');
  if (!clientRel || !clientRel.split(/\s+/).includes('noopener')) throw new Error(`Missing noopener on client gallery link: ${clientRel}`);
