@@ -30,7 +30,7 @@ try {
  await expect(page.locator('.portfolio-card')).toHaveCount(20);
  await expect(page.locator('.client-gallery-card')).toHaveCount(1);
  await page.locator('.client-gallery-media img').evaluate(im => im.decode());
- await expect(page.locator('.client-gallery-cta').first()).toHaveAttribute('href', 'https://anthonyhinojosa77.github.io/pickleball-tournament-gallery/');
+ await expect(page.locator('.client-gallery-cta').first()).toHaveAttribute('href', 'https://thelabguyamh.github.io/pickleball-tournament-gallery/');
  await page.screenshot({ path: `${out}/webkit-phone-gallery.png` });
  if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('Phone horizontal overflow');
  await page.getByRole('button', { name: 'Photos', exact: true }).click();
